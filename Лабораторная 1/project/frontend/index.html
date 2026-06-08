@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Docker Compose App</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Docker Compose Demo</h1>
+    <button onclick="checkBackend()">Check Backend</button>
+    <button onclick="incrementCounter()">Increment Counter</button>
+    <button onclick="checkDatabase()">Check Database</button>
+    <div id="result"></div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        async function checkBackend() {
+            const response = await fetch(`${API_URL}/`);
+            const data = await response.json();
+            document.getElementById('result').innerHTML =
+                `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        async function incrementCounter() {
+            const response = await fetch(`${API_URL}/counter`);
+            const data = await response.json();
+            document.getElementById('result').innerHTML =
+                `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        async function checkDatabase() {
+            const response = await fetch(`${API_URL}/db-check`);
+            const data = await response.json();
+            document.getElementById('result').innerHTML =
+                `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+    </script>
+</body>
+
+</html>
